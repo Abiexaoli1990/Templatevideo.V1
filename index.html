@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABIE XAOLI REAL - Website Responsif</title>
+    <style>
+        /*
+        ============================================================
+        1. FONT DAN VARIBEL WARNA
+        ============================================================
+        */
+        :root {
+            /* Warna Gradien Biru Laut Transparan */
+            --bg-gradient: linear-gradient(135deg, rgba(120, 190, 250, 0.4), rgba(40, 140, 220, 0.1), rgba(0, 50, 100, 0.05));
+            /* Gradien Animasi 4 Warna */
+            --rainbow-gradient: linear-gradient(90deg, #007bff, #ff0000, #ffff00, #00ff00, #007bff);
+            --rainbow-size: 400%;
+            
+            /* === GRADIENT BARU UNTUK MOBILE TITLE (Merah, Putih, Hijau, Kuning) === */
+            --mobile-title-gradient: linear-gradient(90deg, #FF0000, #FFFFFF, #00FF00, #FFFF00, #FF0000); 
+            
+            /* Font Sizes Default (Desktop/Tablet) */
+            --font-title: 20px;
+            --font-body: 15px;
+            
+            /* Font Sizes Mobile */
+            --font-title-mobile: 15px;
+            --font-body-mobile: 10px;
+        }
+
+        /*
+        ============================================================
+        2. KEYFRAMES (Animasi)
+        ============================================================
+        */
+        @keyframes rainbow-border-anim {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        @keyframes rainbow-text-anim {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* === KEYFRAME BARU UNTUK MOBILE TITLE ANIMASI === */
+        @keyframes mobile-title-anim {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        @keyframes menu-pop {
+            0% { transform: scale(0.9); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /*
+        ============================================================
+        3. GLOBAL STYLES & HEADER
+        ============================================================
+        */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: #333;
+        }
+
+        /* Container untuk Header, Secondary Menu, dan Judul Gallery Terbaru */
+        .header-container {
+            border-bottom: none;	
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 5px rgba(0, 0, 0, 0.1);	
+            margin-bottom: 0;	
+        }
+        
+        /* === PERUBAHAN UTAMA UNTUK HEADER MOBILE === */
+        header {
+            padding: 10px 20px;
+            display: flex;
+            /* Mengatur elemen di header ke ujung-ujung */
+            justify-content: space-between;	
+            align-items: center;
+        }
+        /* Mengatur agar logo dan title menyatu di kiri */
+        .logo-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            /* Agar logo-title tidak terpecah oleh flex-grow (khusus mobile) */
+            flex-shrink: 0;	
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #ccc;	
+            border: 2px solid transparent;
+            /* Border Logo - Gradien Animasi */
+            border-image: var(--rainbow-gradient);
+            border-image-slice: 1;
+            animation: rainbow-border-anim 6s linear infinite;
+            background-size: var(--rainbow-size);
+            overflow: hidden;
+        }
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .site-title {
+            font-size: var(--font-title);
+            font-weight: bold;
+        }
+        
+        /* Judul KHUSUS Mobile: Default Sembunyi (Desktop/Tablet) */
+        .site-title-mobile {
+            font-size: var(--font-title);	
+            font-weight: bold;
+            margin: 0;
+            color: #333;
+            display: none; /* Sembunyikan secara default (desktop/tablet) */
+        }
+        
+        /* Mengubah header-title agar tidak auto-margin/center di mobile */
+        .header-title {
+            font-size: var(--font-title);
+            font-weight: 900;
+            margin: 0; /* Ubah auto-margin menjadi 0 */
+            text-align: left; /* Ubah center menjadi left */
+            
+            /* Judul Header - Gradien Animasi */
+            background: var(--rainbow-gradient);
+            background-size: var(--rainbow-size);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: rainbow-text-anim 10s linear infinite;
+        }
+        /* Di mobile, header-title akan tersembunyi atau terpotong agar ruang cukup */
+        @media (max-width: 767px) {
+            .header-title {
+                display: none; /* Menyembunyikan judul utama di header mobile agar ringkas */
+            }
+            
+            /* --- Tampilkan Judul Mobile dengan Gradient Animasi Baru --- */
+            .site-title-mobile {
+                display: block; /* Tampilkan judul logo di mobile */
+                font-size: var(--font-title-mobile);
+                
+                /* === Menerapkan Gradient Animasi Merah-Putih-Hijau-Kuning === */
+                background: var(--mobile-title-gradient);
+                background-size: var(--rainbow-size); /* Menggunakan ukuran yang sama */
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+                animation: mobile-title-anim 8s linear infinite; /* Animasi baru */
+            }
+        }
+        
+        /*
+        ============================================================
+        4. MENU DROPDOWN & SECONDARY MENU
+        ============================================================
+        */
+
+        /* 4.A. Dropdown Menu (Hamburger) */
+
+        .menu-toggle {
+            display: none;	
+        }
+
+        /* Container untuk Hamburger agar posisinya relatif terhadap header */
+        .hamburger-container {
+            position: relative;
+            z-index: 1001; /* Pastikan hamburger dan menu di atas konten lain */
+        }
+        
+        .hamburger {
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            padding: 5px;
+            z-index: 1001;
+        }
+
+        .strip {
+            height: 3px;
+            background-color: #333;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            position: absolute;
+            /* Kunci agar menu muncul di kanan */
+            top: 60px; /* Jarak dari atas header */
+            right: 0; /* Mensejajarkan ke kanan */
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid #ddd;
+            width: 200px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform 0.3s ease-in-out;
+            z-index: 1000;
+        }
+
+        .menu-toggle:checked ~ .dropdown-menu {
+            transform: scaleY(1);
+        }
+
+        .dropdown-menu li a {
+            display: block;
+            padding: 10px 20px;
+            text-decoration: none;
+            color: #333;
+            font-size: var(--font-body);
+            border-bottom: 1px solid #eee;
+
+            /* Border List - Gradien Animasi */
+            border-image: var(--rainbow-gradient);
+            border-image-slice: 1;
+            animation: rainbow-border-anim 7s linear infinite reverse;
+            background-size: var(--rainbow-size);
+        }
+
+        .dropdown-menu li a:hover {
+            background-color: transparent;
+            color: white;
+            /* Hover Neon Animasi */
+            box-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff, 0 0 15px #00ffff, 0 0 20px #00ffff;
+            background-image: linear-gradient(45deg, #00ffff, #ff00ff);
+        }
+        
+        /* 4.B. Secondary Menu Bar (Teks - Desktop) */
+        .secondary-menu {
+            display: flex;	
+            justify-content: space-between;
+            overflow-x: auto;	
+            padding: 5px 20px;
+            white-space: nowrap;	
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            background-color: rgba(255, 255, 255, 0.8);
+            border-bottom: 1px solid #ddd;	
+        }
+        .secondary-menu a {
+            text-decoration: none;
+            color: #333;
+            padding: 5px 12px;
+            font-size: var(--font-body);	
+            margin: 0 5px;
+            border-radius: 20px;
+            transition: all 0.3s ease-in-out;
+            animation: menu-pop 0.5s ease-out;	
+            border: 1px solid transparent;
+        }
+
+        .secondary-menu a:hover {
+            background-color: #f0f0f0;
+            color: #007bff;
+            transform: scale(1.05);
+            /* Animasi Border Ringan Saat Hover */
+            border-image: var(--rainbow-gradient);
+            border-image-slice: 1;
+            animation: rainbow-border-anim 2s linear infinite;
+        }
+        
+        /* 4.C. Secondary Icon Bar (Ikon - Mobile) - DARI PERUBAHAN SEBELUMNYA */
+        .secondary-icon-bar {
+            display: none;	
+            width: 100%;
+            justify-content: space-around;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 8px 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            border-bottom: none;	
+            background-size: var(--rainbow-size);
+        }
+        
+        .secondary-icon-bar a {
+            text-align: center;
+            color: #333;
+            text-decoration: none;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--font-body-mobile);	
+            padding: 0 5px;
+        }
+
+        .secondary-icon-bar i {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+
+        /*
+        ============================================================
+        5. JUDUL GALLERY BARU & FHOTO CAROUSEL 3D
+        ============================================================
+        */
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 20px;
+            padding-top: 20px;	
+            padding-bottom: 50px;	
+            overflow: hidden;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        /* Gaya Judul Baru "GALLERY TERBARU" */
+        .gallery-title {
+            width: 100%;	
+            box-sizing: border-box;
+            font-size: 24px;
+            font-weight: 900;
+            margin: 0;	
+            padding: 10px 20px;	
+            text-align: center;
+            border-top: 2px solid transparent;	
+            border-bottom: 2px solid transparent;	
+            
+            /* Teks Gradien Animasi */
+            background: var(--rainbow-gradient);
+            background-size: var(--rainbow-size);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: rainbow-text-anim 8s linear infinite;
+            
+            /* Border Gradien Animasi */
+            border-image: var(--rainbow-gradient);
+            border-image-slice: 1;
+            animation: rainbow-border-anim 8s ease-in-out infinite alternate;
+            
+            /* Background putih agar terpisah dari main-content */
+            background-color: rgba(255, 255, 255, 0.95);
+            
+            /* Menghilangkan margin atas jika judul bukan yang pertama di header-container */
+            margin-top: 20px;	
+        }
+        
+        /* Judul yang pertama (di header) tidak memiliki margin-top */
+        .header-container > .gallery-title {
+            margin-top: 0;	
+        }
+
+        /* Kelas untuk Carousel Kontainer */
+        .carousel-container {
+            width: 300px;
+            height: 180px;
+            perspective: 1000px;
+            position: relative;
+            margin-top: 20px;	
+            margin-bottom: 40px;
+        }
+        /* ... Gaya Carousel lainnya tetap sama ... */
+        .carousel {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transform-style: preserve-3d;
+            /* Menggunakan class dinamis untuk animasi agar kedua carousel berjalan terpisah */
+            animation: rotate-carousel-1 30s infinite linear;	
+            cursor: pointer;
+        }
+        /* Carousel kedua akan memiliki animasi yang sedikit berbeda */
+        .carousel-2 {
+            animation: rotate-carousel-2 30s infinite linear reverse; /* Memutar terbalik */
+        }
+        /* Carousel ketiga akan memiliki animasi yang sedikit berbeda */
+        .carousel-3 {
+            animation: rotate-carousel-1 25s infinite linear; /* Rotasi lebih cepat */
+        }
+
+
+        /* Animasi default */
+        @keyframes rotate-carousel-1 {
+            from { transform: rotateY(0deg); }
+            to { transform: rotateY(360deg); }
+        }
+        /* Animasi untuk carousel kedua (memutar terbalik) */
+        @keyframes rotate-carousel-2 {
+            from { transform: rotateY(0deg); }
+            to { transform: rotateY(-360deg); }
+        }
+
+
+        .carousel-item {
+            position: absolute;
+            width: 100px;
+            height: 140px;
+            top: 0px;	
+            left: 100px;	
+            border: 1px solid transparent;
+            border-image: var(--rainbow-gradient);
+            border-image-slice: 1;
+            animation: rainbow-border-anim 9s linear infinite;
+            background-size: var(--rainbow-size);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);	
+            overflow: hidden;
+            border-radius: 5px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            background: #fff;
+            
+            /* Pantulan Gambar (Bayangan Kaca) */
+            -webkit-box-reflect: below 5px	
+                linear-gradient(to bottom,	
+                    rgba(0, 0, 0, 0.0) 0%,	
+                    rgba(0, 0, 0, 0.2) 60%,	
+                    rgba(0, 0, 0, 0.4) 100%
+                );
+        }
+        
+        .carousel-item:nth-child(1) { transform: rotateY(0deg) translateZ(200px); }
+        .carousel-item:nth-child(2) { transform: rotateY(36deg) translateZ(200px); }
+        .carousel-item:nth-child(3) { transform: rotateY(72deg) translateZ(200px); }
+        .carousel-item:nth-child(4) { transform: rotateY(108deg) translateZ(200px); }
+        .carousel-item:nth-child(5) { transform: rotateY(144deg) translateZ(200px); }
+        .carousel-item:nth-child(6) { transform: rotateY(180deg) translateZ(200px); }
+        .carousel-item:nth-child(7) { transform: rotateY(216deg) translateZ(200px); }
+        .carousel-item:nth-child(8) { transform: rotateY(252deg) translateZ(200px); }
+        .carousel-item:nth-child(9) { transform: rotateY(288deg) translateZ(200px); }
+        .carousel-item:nth-child(10) { transform: rotateY(324deg) translateZ(200px); }
+
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+
+        /*
+        ============================================================
+        6. GALERI FHOTO RESPONSIVE BARU (8/6 Fhoto)
+        ============================================================
+        */
+        .responsive-gallery {
+            width: 90%;
+            max-width: 1000px;	
+            display: grid;
+            gap: 15px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+        
+        /* Tampilan Default (Desktop/Tablet): 4 Kolom, 8 Foto */
+        .responsive-gallery {
+            grid-template-columns: repeat(4, 1fr);	
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.3s ease-in-out;
+            background-color: #eee;
+            padding-top: 100%;	
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 10px #007bff, 0 0 20px #007bff;
+        }
+
+        .gallery-item img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        /*
+        ============================================================
+        7. MODAL & 8. ICON BAR
+        ============================================================
+        */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 500px;
+            animation: zoom-in 0.3s;
+            border: 2px solid white;
+            box-shadow: 0 0 10px white, 0 0 20px white;	
+        }
+
+        @keyframes zoom-in {
+            from { transform: scale(0.1); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        /* === ICON BAR TETAP DI BAWAH (BARU) === */
+        .icon-bar {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            display: none; /* Default: Sembunyikan untuk Desktop/Tablet */
+            justify-content: space-around;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 5px 0;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+        .icon-bar a {
+            text-align: center;
+            color: #333;
+            text-decoration: none;
+            padding: 5px 0; /* Padding lebih kecil */
+            flex-grow: 1;
+            font-size: var(--font-body-mobile);
+            display: flex;	
+            flex-direction: column;	
+            align-items: center;	
+            justify-content: center;
+        }
+
+        .icon-bar i {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 3px;
+        }
+        
+        /*
+        ============================================================
+        10. DUA FOOTER KATEGORI BARU (KANAN-KIRI)
+        ============================================================
+        */
+        .footer-kategori-container {
+            width: 90%;
+            max-width: 1000px;
+            display: flex; /* Menggunakan Flexbox untuk tata letak kanan-kiri/atas-bawah */
+            flex-wrap: wrap; /* Memungkinkan item turun ke baris baru di mobile */
+            justify-content: space-between; /* Memberi jarak di antara kedua footer */
+            margin-top: 5px; /* Jarak dari galeri lama di atasnya */
+            margin-bottom: 5px; /* Jarak dari bawah */
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        /* Style dasar untuk setiap footer kategori */
+        .footer-kategori {
+            width: 100%; /* Default 100% lebar untuk mode Handphone (posisi atas-bawah) */
+            padding: 20px;
+            box-sizing: border-box;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px; /* Jarak antara footer atas dan bawah di mode HP */
+            transition: all 0.3s ease;
+        }
+
+        .footer-kategori:hover {
+            box-shadow: 0 0 10px rgba(0, 123, 255, 0.5); /* Efek hover ringan */
+        }
+
+        .footer-kategori h3 {
+            font-size: 1.3em;
+            color: #007bff;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 5px;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .footer-kategori ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-kategori li a {
+            display: block;
+            text-decoration: none;
+            color: #555;
+            padding: 1px 0;
+            font-size: var(--font-body);
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        .footer-kategori li a:hover {
+            color: #ff0000; /* Ganti warna hover menjadi merah */
+            transform: translateX(5px);
+        }
+        
+        /*
+        ============================================================
+        9. RESPONSIVE MEDIA QUERIES
+        ============================================================
+        */
+
+        /*
+        --- MODE HANDPHONE (Max 767px) ---
+        */
+        @media (max-width: 767px) {
+            
+            /* Menambahkan padding-bottom agar konten tidak tertutup fixed icon-bar */
+            body {
+                padding-bottom: 50px;	
+            }
+            
+            /* Posisi menu dropdown: Di mobile, top 50px dari header. */
+            .dropdown-menu { top: 50px; }	
+            
+            /* Judul Galeri di Mobile */
+            .gallery-title {	
+                font-size: 18px;	
+                padding: 8px 15px;
+                border-top: 1px solid #ddd;
+                border-bottom: 1px solid #ddd;
+            }
+
+            /* Sembunyikan menu teks dan icon bar lama */
+            .secondary-icon-bar, .secondary-menu {
+                display: none;	
+            }
+            
+            /* === Tampilkan Icon Bar di Mobile === */
+            .icon-bar {
+                display: flex; /* PASTIKAN icon bar TAMPIL DI MOBILE */
+                border-top: 2px solid transparent;
+                border-image: var(--rainbow-gradient);
+                border-image-slice: 1;
+                animation: rainbow-border-anim 8s ease-in-out infinite alternate;
+            }
+
+
+            /* === PERUBAHAN GALERI DI MOBILE (6 Foto, 2 Kolom) === */
+            .responsive-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            /* Sembunyikan foto ke-7 dan ke-8 */
+            .gallery-item:nth-child(n+7) {
+                display: none;
+            }
+            
+            /* Footer: Tetap 100% lebar di Mobile */
+            .footer-kategori {
+                width: 100%;
+            }
+        }
+
+        /*
+        --- MODE TABLET/DEKSTOP/LANDSCAPE (Min 768px) ---
+        */
+        @media (min-width: 768px) {
+            
+            /* Tampilkan secondary menu (menu teks) */
+            .secondary-menu { display: flex; }	
+            /* Sembunyikan icon bar */
+            .icon-bar { display: none; }
+            
+            /* Secondary Menu (Desktop) - Tambah border gradien bawah */
+            .secondary-menu {
+                border-bottom: 2px solid transparent;	
+                border-image: var(--rainbow-gradient);
+                border-image-slice: 1;
+                animation: rainbow-border-anim 8s ease-in-out infinite alternate;
+            }
+            
+            /* Judul Galeri di Desktop */
+            .gallery-title {	
+                border-top: none;
+                border-bottom: 2px solid transparent;
+                border-image: var(--rainbow-gradient);
+                border-image-slice: 1;
+                animation: rainbow-border-anim 8s ease-in-out infinite alternate;
+            }
+            
+            /* === GALERI DI DESKTOP/TABLET (8 Foto, 4 Kolom) === */
+            .responsive-gallery {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            /* Pastikan semua 8 foto ditampilkan */
+            .gallery-item {
+                display: block !important;
+            }
+            
+            /* Footer: Tata Letak Kanan-Kiri di Desktop/Tablet */
+            .footer-kategori {
+                width: 49%; /* Mengatur lebar agar bisa kanan-kiri dengan sedikit margin */
+                margin-bottom: 0; /* Menghilangkan margin di antara footer */
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="header-container">
+        <header>
+            <div class="logo-title">
+                <div class="logo">
+                    <img src="https://i.pinimg.com/736x/8f/76/1c/8f761c329e3322a5691dd01457591cc8.jpg" alt="Logo">
+                </div>
+                <h1 class="site-title-mobile">ABIE XAOLI REAL</h1>
+                
+                <h1 class="header-title">ABIE XAOLI REAL MOVIE TERBARU</h1>
+            </div>
+
+            <div class="hamburger-container">
+                <input type="checkbox" id="menu-toggle" class="menu-toggle">
+                <label for="menu-toggle" class="hamburger">
+                    <div class="strip"></div>
+                    <div class="strip"></div>
+                    <div class="strip"></div>
+                </label>
+
+                <ul class="dropdown-menu">
+                    <li><a href="#kategori">Kategori</a></li>
+                    <li><a href="#gambar">Gambar</a></li>
+                    <li><a href="#baru">Baru</a></li>
+                    <li><a href="#berita">Berita</a></li>
+                    <li><a href="#korea">KOREA</a></li>
+                    <li><a href="#barat">BARAT</a></li>
+                    <li><a href="#asia">ASIA</a></li>
+                </ul>
+            </div>
+        </header>
+
+        <nav class="secondary-menu">
+            <a href="#adventur">ADVENTUR</a>
+            <a href="#robot">ROBOT</a>
+            <a href="#hacker">HACKER</a>
+            <a href="#karton">KARTON</a>
+            <a href="#dewasa">DEWASA</a>
+            <a href="#unyil">UNYIL</a>
+        </nav>
+        
+        <nav class="secondary-icon-bar">
+            <a href="#video"><i class="fas fa-video"></i>Video</a>
+            <a href="#galery"><i class="fas fa-image"></i>Galery</a>
+            <a href="#note"><i class="fas fa-sticky-note"></i>Note</a>
+            <a href="#box"><i class="fas fa-box"></i>Box</a>
+            <a href="#pen"><i class="fas fa-pen"></i>Pen</a>
+            <a href="#kupon"><i class="fas fa-ticket-alt"></i>Kupon</a>
+        </nav>
+        
+        <h2 class="gallery-title">GALLERY TERBARU</h2>
+    </div>
+
+    <main class="main-content">
+        
+        <div class="carousel-container">
+            <div class="carousel" id="photo-carousel-1">
+                <div class="carousel-item" onclick="openModal(this, 1)">
+                    <img src="https://i.pinimg.com/474x/96/8b/e6/968be6c7eb417b6b94b4c3ef4ba1d221.jpg" alt="Foto 1">
+                </div>
+                <div class="carousel-item" onclick="openModal(this, 1)">
+                    <img src="https://i.pinimg.com/736x/8f/76/1c/8f761c329e3322a5691dd01457591cc8.jpg" alt="Foto 2">
+                </div>
+                <div class="carousel-item" onclick="openModal(this, 1)">
+                    <img src="https://cdn.pixabay.com/photo/2023/09/27/14/42/beauty-8279650_1280.png" alt="Foto 3">
+                </div>
+                <div class="carousel-item" onclick="openModal(this, 1)">
+                    <img src="https://i.pinimg.com/474x/96/8b/e6/968be6c7eb417b6b94b4c3ef4ba1d221.jpg" alt="Foto 4">
+                </div>
+                <div class="carousel-item" onclick="openModal(this, 1)">
+                    <img src="https://i.pinimg.com/736x/26/9a/74/269a743f054758e637f84c812d6e2ef1.jpg" alt="Foto 5">
+                </div>
+                <div class="carousel-item" onclick="openModal(this, 1)">
+                    <img src="https://i.pinimg.com/236x/db/55/4d/db554de8037950a502013b1682979d0f.jpg" alt="Foto 6">
+                </div>
+                <div class="carousel-item" onclick="openModal(this, 1)">
+                    <img src="https://i.pinimg.com/736x/f5/ff/de/f5ffde070fa65aeaf87461d79cf3a0a6.jpg" alt="Foto 7">
+                </div>
+                <div class="carousel-item" onclick="openModal(this, 1)">
+                    <img src="https://i.pinimg.com/736x/f5/ff/de/f5ffde070fa65aeaf87461d79cf3a0a6.jpg" alt="Foto 8">
+                </div>
+                <div class="carousel-item" onclick="openModal(this, 1)">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTdsACXClMNiabkySDw88CQgoFx4Wd4ip-t07lRofiyFWd2CHBHOixqXdBmcIk6Tb8y-k&usqp=CAU" alt="Foto 9">
+                </div>
+                <div class="carousel-item" onclick="openModal(this, 1)">
+                    <img src="https://i.pinimg.com/736x/26/9a/74/269a743f054758e637f84c812d6e2ef1.jpg" alt="Foto 10">
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="gallery-title">GALLERY BARU SAYA</h2>
+        
+        <div class="responsive-gallery">
+            <div class="gallery-item" onclick="openModal(this, 0)">
+                <img src="https://cdn.pixabay.com/photo/2023/09/27/14/42/beauty-8279650_1280.png" alt="Baru Galeri A">
+            </div>
+            <div class="gallery-item" onclick="openModal(this, 0)">
+                <img src="https://e1.pxfuel.com/desktop-wallpaper/928/746/desktop-wallpaper-pin-on-anime-beatiful-anime-girl.jpg" alt="Baru Galeri B">
+            </div>
+            <div class="gallery-item" onclick="openModal(this, 0)">
+                <img src="https://i.pinimg.com/736x/8f/76/1c/8f761c329e3322a5691dd01457591cc8.jpg" alt="Baru Galeri C">
+            </div>
+            <div class="gallery-item" onclick="openModal(this, 0)">
+                <img src="https://i.pinimg.com/474x/96/8b/e6/968be6c7eb417b6b94b4c3ef4ba1d221.jpg" alt="Baru Galeri D">
+            </div>
+            <div class="gallery-item" onclick="openModal(this, 0)">
+                <img src="https://i.pinimg.com/236x/db/55/4d/db554de8037950a502013b1682979d0f.jpg" alt="Baru Galeri E">
+            </div>
+            <div class="gallery-item" onclick="openModal(this, 0)">
+                <img src="https://i.pinimg.com/736x/f5/ff/de/f5ffde070fa65aeaf87461d79cf3a0a6.jpg" alt="Baru Galeri F">
+            </div>
+            <div class="gallery-item" onclick="openModal(this, 0)">
+                <img src="https://i.pinimg.com/236x/db/55/4d/db554de8037950a502013b1682979d0f.jpg" alt="Baru Galeri G">
+            </div>
+            <div class="gallery-item" onclick="openModal(this, 0)">
+                <img src="https://i.pinimg.com/236x/db/55/4d/db554de8037950a502013b1682979d0f.jpg" alt="Baru Galeri H">
+            </div>
+            </div>
+        
+        
+        <h2 class="gallery-title">GALLERY LAMA</h2>
+        
+        <div class="footer-kategori-container">
+            <div class="footer-kategori footer-kiri">
+                <h3>🎬 FILM BARU</h3>
+                <ul>
+                    <li><a href="#action">Aksi & Petualangan</a></li>
+                    <li><a href="#romance">Drama Romantis</a></li>
+                    <li><a href="#scifi">Sci-Fi Terbaru</a></li>
+                    <li><a href="#horror">Horor Pilihan</a></li>
+                    <li><a href="#komedi">Komedi</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-kategori footer-kanan">
+                <h3>👪 KATEGORI LAIN</h3>
+                <ul>
+                    <li><a href="#dewasa">Dewasa (18+)</a></li>
+                    <li><a href="#anak-anak">Anak-anak</a></li>
+                    <li><a href="#dokumenter">Dokumenter</a></li>
+                    <li><a href="#animasi">Animasi</a></li>
+                    <li><a href="#olahraga">Olahraga</a></li>
+                </ul>
+            </div>
+        </div>
+        </main>
+
+    <div class="icon-bar">
+        <a href="#pesan">
+            <i class="fas fa-comment-dots"></i> Pesan
+        </a>
+        <a href="tel:08123456789">
+            <i class="fas fa-phone"></i> Telepon
+        </a>
+        <a href="#home">
+            <i class="fas fa-home"></i> Home
+        </a>
+        <a href="#box">
+            <i class="fas fa-box"></i> Box
+        </a>
+        <a href="#kupon">
+            <i class="fas fa-ticket-alt"></i> Kupon
+        </a>
+    </div>
+
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="img01">
+    </div>
+
+    <script>
+        // Ambil elemen modal
+        const modal = document.getElementById("imageModal");
+        const modalImg = document.getElementById("img01");
+
+        // Daftar ID Carousel yang akan dikontrol
+        // Ditambahkan photo-carousel-3
+        const carouselIds = ['photo-carousel-1', 'photo-carousel-2', 'photo-carousel-3'];
+        
+        // Variabel untuk menyimpan ID carousel yang sedang di-pause
+        let currentPausedCarousel = null;
+
+        /**
+         * Membuka modal dengan foto yang diklik.
+         */
+        function openModal(element, carouselIndex) {
+            modal.style.display = "flex";
+            modalImg.src = element.querySelector('img').src;
+            
+            // Hentikan animasi carousel yang bersangkutan
+            if (carouselIndex >= 1 && carouselIndex <= carouselIds.length) {
+                const carouselElement = document.getElementById(carouselIds[carouselIndex - 1]);
+                if (carouselElement) {
+                    carouselElement.style.animationPlayState = 'paused';
+                    currentPausedCarousel = carouselIds[carouselIndex - 1];
+                }
+            }
+        }
+
+        /**
+         * Menutup modal.
+         */
+        function closeModal() {
+            modal.style.display = "none";
+            
+            // Lanjutkan animasi carousel yang terhenti
+            if (currentPausedCarousel) {
+                const carouselElement = document.getElementById(currentPausedCarousel);
+                if (carouselElement) {
+                    carouselElement.style.animationPlayState = 'running';
+                }
+                currentPausedCarousel = null;
+            }
+        }
+
+        // Tambahkan event listener untuk tombol ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                closeModal();
+            }
+        });
+        
+        // --- JANGAN HAPUS TUTUP TAG SCRIPT DI BAWAH INI ---
+    </script>
+</body>
+</html>
